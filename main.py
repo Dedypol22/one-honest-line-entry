@@ -107,8 +107,13 @@ def main():
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "w", encoding="utf-8", newline="\n") as handle:
             handle.write(LINE)
+        with open(path, encoding="utf-8") as handle:
+            written = handle.read()
     except OSError as exc:
         print("cannot write %s: %s" % (path, exc), file=sys.stderr)
+        return 1
+    if written != LINE:
+        print("entry.txt does not match the line", file=sys.stderr)
         return 1
     print(LINE)
     return 0
